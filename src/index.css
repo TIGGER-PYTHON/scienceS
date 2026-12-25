@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   SciVerse design tokens (Tailwind v4 theme)
+   Usage examples: bg-navy-900, text-accent-cyan, border-line
+------------------------------------------------------------------- */
+@theme {
+  --font-sans: "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "IBM Plex Sans Thai", ui-sans-serif, sans-serif;
+
+  --color-navy-950: #040918;
+  --color-navy-900: #071029;
+  --color-navy-850: #0a1636;
+  --color-navy-800: #0e1d45;
+  --color-navy-700: #152a5e;
+  --color-navy-600: #1e3a7a;
+  --color-line: rgba(148, 178, 255, 0.12);
+
+  --color-accent-cyan: #22d3ee;
+  --color-accent-blue: #3b82f6;
+  --color-accent-purple: #a78bfa;
+
+  --color-bio: #34d399;
+  --color-chem: #c084fc;
+  --color-phys: #38bdf8;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin 22s linear infinite;
+  --animate-fade-up: fade-up 0.25s ease-out both;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    @apply bg-navy-950 text-slate-200 font-sans antialiased;
+    background-image:
+      radial-gradient(1200px 600px at 85% -10%, rgba(59, 130, 246, 0.16), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, rgba(167, 139, 250, 0.10), transparent 60%),
+      radial-gradient(800px 400px at 50% 110%, rgba(34, 211, 238, 0.08), transparent 60%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4 { @apply text-white; }
+  ::selection { background: rgba(34, 211, 238, 0.35); }
+  * { scrollbar-width: thin; scrollbar-color: #1e3a7a transparent; }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan disabled:cursor-not-allowed disabled:opacity-40;
+}
+
+@layer components {
+  /* Cards */
+  .card {
+    @apply rounded-2xl border border-line bg-navy-900/70 backdrop-blur-sm shadow-[0_8px_30px_rgba(0,0,0,0.25)];
+  }
+  .card-hover {
+    @apply transition duration-300 hover:-translate-y-0.5 hover:border-accent-cyan/40 hover:shadow-[0_12px_40px_rgba(34,211,238,0.10)];
+  }
+  .panel { @apply rounded-xl border border-line bg-navy-850/80; }
+
+  /* Buttons */
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-accent-cyan to-accent-blue text-navy-950 font-semibold hover:brightness-110 shadow-[0_6px_20px_rgba(34,211,238,0.25)];
+  }
+  .btn-secondary { @apply btn border border-line bg-navy-800/80 text-slate-100 hover:bg-navy-700 hover:border-accent-cyan/40; }
+  .btn-ghost { @apply btn text-slate-300 hover:bg-white/5 hover:text-white; }
+  .btn-danger { @apply btn border border-rose-500/40 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20; }
+  .btn-sm { @apply px-3 py-1.5 text-xs rounded-lg; }
+
+  /* Form controls */
+  .input, .select {
+    @apply w-full rounded-xl border border-line bg-navy-950/60 px-3 py-2 text-sm text-slate-100 outline-none
+      focus:border-accent-cyan/60 focus:ring-2 focus:ring-accent-cyan/20;
+  }
+  .select option { background: #0a1636; }
+  .range { @apply w-full cursor-pointer accent-cyan-400; }
+
+  /* Chips / badges */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white/5 px-2.5 py-1 text-xs font-medium text-slate-300;
+  }
+  .chip-active { @apply border-accent-cyan/50 bg-accent-cyan/15 text-cyan-200; }
+
+  .eyebrow { @apply font-display text-[11px] font-semibold uppercase tracking-[0.22em] text-accent-cyan; }
+  .text-gradient { @apply bg-gradient-to-r from-accent-cyan via-accent-blue to-accent-purple bg-clip-text text-transparent; }
+
+  /* Lesson prose */
+  .prose-sci p { @apply leading-8 text-slate-300; }
+  .prose-sci p + p { @apply mt-3; }
+  .prose-sci strong { @apply text-white; }
+
+  .sim-canvas { @apply w-full rounded-xl border border-line bg-navy-950; }
+  .stat {
+    @apply rounded-xl border border-line bg-navy-950/50 px-3 py-2;
+  }
+  .stat-label { @apply text-[11px] uppercase tracking-wider text-slate-400; }
+  .stat-value { @apply font-display text-lg font-semibold text-white; }
+}
+
+/* Hide native browser search clear button when custom clear buttons are used */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* KaTeX in dark UI */
+.katex { font-size: 1.04em; color: #e2e8f0; }
+.katex-display {
+  margin: 0.4rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.45rem 0.2rem;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
