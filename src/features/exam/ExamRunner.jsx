@@ -138,8 +138,8 @@ export default function ExamRunner({ questions, mode = 'practice', durationSec =
       )}
 
       {/* Main layout: Question + Navigator palette */}
-      <div className="grid gap-4 lg:grid-cols-[1fr_260px]">
-        <div className="card space-y-5 p-5 sm:p-6">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_260px]">
+        <div className="card min-w-0 space-y-5 p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-display text-sm font-bold text-white">

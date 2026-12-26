@@ -14,8 +14,8 @@ export default function Diagram({ name, className = '' }) {
   if (!entry) return null;
   const { Component, caption } = entry;
   return (
-    <figure className={`panel overflow-hidden p-3 sm:p-4 ${className}`}>
-      <div className="mx-auto w-full max-w-2xl [&_svg]:h-auto [&_svg]:w-full">
+    <figure className={`panel min-w-0 overflow-hidden p-3 sm:p-4 ${className}`}>
+      <div className="mx-auto w-full max-w-2xl [&_svg]:block [&_svg]:h-auto [&_svg]:max-w-full [&_svg]:w-full">
         <Component />
       </div>
       {caption && <figcaption className="mt-2 text-center text-xs text-slate-400">{caption}</figcaption>}

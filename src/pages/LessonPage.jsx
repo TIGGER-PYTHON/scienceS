@@ -119,8 +119,8 @@ export default function LessonPage() {
 
       {/* TAB 1: LEARN */}
       {tab === 'learn' && (
-        <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
-          <div className="space-y-6">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+          <div className="min-w-0 space-y-6">
             {/* Learning Objectives */}
             {lesson.objectives?.length > 0 && (
               <section className="card p-5">
@@ -141,7 +141,7 @@ export default function LessonPage() {
 
             {/* Main Sections */}
             {(lesson.sections || []).map((sec, idx) => (
-              <article key={idx} className="card space-y-4 p-5 sm:p-6">
+              <article key={idx} className="card min-w-0 space-y-4 p-5 sm:p-6">
                 <div className="flex items-center gap-2.5">
                   <span
                     className="grid h-7 w-7 shrink-0 place-items-center rounded-lg font-display text-xs font-bold text-navy-950"
@@ -250,7 +250,7 @@ export default function LessonPage() {
           </div>
 
           {/* Right Sidebar */}
-          <aside className="space-y-4">
+          <aside className="min-w-0 space-y-4">
             {/* Key Equations quick box */}
             {lesson.keyEquations?.length > 0 && (
               <div className="card p-4">
